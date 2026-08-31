@@ -1,3 +1,4 @@
+using MercadoMultiverso.Catalog.Api.Authentication;
 using MercadoMultiverso.Catalog.Api.ExceptionHandling;
 using MercadoMultiverso.Catalog.Application;
 using MercadoMultiverso.Catalog.Infrastructure;
@@ -18,6 +19,9 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(
     builder.Configuration);
 
+builder.Services.AddKeycloakAuthentication(
+    builder.Configuration);
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -28,6 +32,8 @@ if (app.Environment.IsDevelopment())
 app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

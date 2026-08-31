@@ -1,5 +1,7 @@
-﻿using MercadoMultiverso.Catalog.Api.Contracts.Products;
+﻿using MercadoMultiverso.Catalog.Api.Authorization;
+using MercadoMultiverso.Catalog.Api.Contracts.Products;
 using MercadoMultiverso.Catalog.Application.Products;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 namespace MercadoMultiverso.Catalog.Api.Controllers;
 
@@ -22,6 +24,7 @@ public sealed class ProductsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Policy = AuthorizationPolicies.ManageCatalog)]
     public async Task<IActionResult> Create([FromBody] CreateProductRequest request, CancellationToken cancellationToken)
     {
         var command = new CreateProductCommand(
@@ -35,8 +38,9 @@ public sealed class ProductsController : ControllerBase
             command,
             cancellationToken);
 
-        return Created(
-            $"/api/products/{result.Id}",
+        return CreatedAtAction(
+            nameof(GetById),
+            new { id = result.Id },
             result);
     }
 
@@ -46,7 +50,7 @@ public sealed class ProductsController : ControllerBase
         var query = new GetProductByIdQuery(id);
 
         var result = await _getProductByIdHandler.HandleAsync(
-            query, 
+            query,
             cancellationToken);
 
         if (result is null)

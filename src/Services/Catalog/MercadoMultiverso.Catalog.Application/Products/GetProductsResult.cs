@@ -7,5 +7,4 @@ public sealed record GetProductsResult(
     Guid CategoryId,
     decimal Price,
     string Currency,
-    bool IsActive,
-    DateTime CreatedAtUtc);
+    bool IsActive);

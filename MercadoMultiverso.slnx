@@ -3,11 +3,23 @@
     <File Path="docker-compose.yml" />
   </Folder>
   <Folder Name="/src/" />
+  <Folder Name="/src/Gateway/">
+    <Project Path="src/Gateway/MercadoMultiverso.Bff/MercadoMultiverso.Bff.csproj" Id="64ef827d-b6f5-474e-9212-9c003f5ff9d6" />
+  </Folder>
   <Folder Name="/src/Services/" />
   <Folder Name="/src/Services/Catalog/">
     <Project Path="src/Services/Catalog/MercadoMultiverso.Catalog.Api/MercadoMultiverso.Catalog.Api.csproj" Id="de11781f-30ff-4184-8c36-260e00193edb" />
     <Project Path="src/Services/Catalog/MercadoMultiverso.Catalog.Application/MercadoMultiverso.Catalog.Application.csproj" Id="7ec9449a-0b11-4370-9814-f4880e622b65" />
     <Project Path="src/Services/Catalog/MercadoMultiverso.Catalog.Domain/MercadoMultiverso.Catalog.Domain.csproj" Id="6ee504e0-052e-4776-9d25-29fb903981e7" />
     <Project Path="src/Services/Catalog/MercadoMultiverso.Catalog.Infrastructure/MercadoMultiverso.Catalog.Infrastructure.csproj" Id="dd17a9c3-bdd2-4382-a6a1-9b7cef54b074" />
+  </Folder>
+  <Folder Name="/src/Services/Orders/">
+    <Project Path="src/Services/Orders/MercadoMultiverso.Orders.Api/MercadoMultiverso.Orders.Api.csproj" Id="3cad5c84-aa49-441f-97d0-4af67a04eb3b" />
+    <Project Path="src/Services/Orders/MercadoMultiverso.Orders.Application/MercadoMultiverso.Orders.Application.csproj" Id="7de2a95e-759d-4cfc-8a7d-684d2d4fd9ac" />
+    <Project Path="src/Services/Orders/MercadoMultiverso.Orders.Domain/MercadoMultiverso.Orders.Domain.csproj" Id="812a6c08-0269-4295-837e-a3e1385f5a35" />
+    <Project Path="src/Services/Orders/MercadoMultiverso.Orders.Infrastructure/MercadoMultiverso.Orders.Infrastructure.csproj" Id="111c8a4a-321e-41e9-8756-603d34fe26e8" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MercadoMultiverso.Catalog.UnitTests/MercadoMultiverso.Catalog.UnitTests.csproj" Id="8ec674e9-62f5-460a-8cad-8f2ea2e10fe4" />
   </Folder>
 </Solution>

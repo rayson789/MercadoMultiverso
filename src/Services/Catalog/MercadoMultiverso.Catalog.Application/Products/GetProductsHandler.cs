@@ -1,48 +1,33 @@
-﻿using MercadoMultiverso.Catalog.Application.Abstractions.Persistence;
+﻿using MercadoMultiverso.Catalog.Application.Abstractions.Queries;
 using MercadoMultiverso.Catalog.Application.Common.Pagination;
 
 namespace MercadoMultiverso.Catalog.Application.Products;
 
 public sealed class GetProductsHandler
 {
-    private readonly IProductRepository _productRepository;
+    private readonly IProductQueries _productQueries;
 
-    public GetProductsHandler(IProductRepository productRepository)
+    public GetProductsHandler(IProductQueries productQueries)
     {
-        _productRepository = productRepository;
+        _productQueries = productQueries;
     }
 
-    public async Task<PagedResult<GetProductsResult>> HandleAsync(
-        GetProductsQuery query,
-        CancellationToken cancellationToken = default)
+    public async Task<PagedResult<GetProductsResult>> HandleAsync(GetProductsQuery query, CancellationToken cancellationToken = default)
     {
-        var page = query.Page <= 0 ? 1 : query.Page;
-        var pageSize = Math.Clamp(query.PageSize, 1, 100);
+        var page = query.Page < 1
+            ? 1
+            : query.Page;
 
-        var (products, totalCount) =
-            await _productRepository.GetPagedAsync(
-                page,
-                pageSize,
-                query.Search,
-                query.CategoryId,
-                cancellationToken);
+        var pageSize = Math.Clamp(
+            query.PageSize,
+            1,
+            100);
 
-        var items = products
-            .Select(product => new GetProductsResult(
-                product.Id,
-                product.Name,
-                product.Description,
-                product.CategoryId,
-                product.Price.Amount,
-                product.Price.Currency,
-                product.IsActive,
-                product.CreatedAtUtc))
-            .ToList();
-
-        return new PagedResult<GetProductsResult>(
-            items,
+        return await _productQueries.GetPagedAsync(
             page,
             pageSize,
-            totalCount);
+            query.Search,
+            query.CategoryId,
+            cancellationToken);
     }
 }

@@ -1,0 +1,6 @@
+@MercadoMultiverso.Orders.Api_HostAddress = http://localhost:5295
+
+GET {{MercadoMultiverso.Orders.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

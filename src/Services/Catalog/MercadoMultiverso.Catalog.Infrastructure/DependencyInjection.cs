@@ -1,5 +1,7 @@
 ﻿using MercadoMultiverso.Catalog.Application.Abstractions.Persistence;
+using MercadoMultiverso.Catalog.Application.Abstractions.Queries;
 using MercadoMultiverso.Catalog.Infrastructure.Persistence;
+using MercadoMultiverso.Catalog.Infrastructure.Persistence.Queries;
 using MercadoMultiverso.Catalog.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -20,7 +22,7 @@ public static class DependencyInjection
 
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
-
+        services.AddScoped<IProductQueries, ProductQueries>();
 
         return services;
 

@@ -22,36 +22,10 @@ public sealed class ProductRepository : IProductRepository
                 cancellationToken);
     }
 
-    public async Task AddAsync(Product product, CancellationToken cancelationToken = default)
+    public async Task AddAsync(Product product, CancellationToken cancellationToken = default)
     {
-        await _dbContext.Products.AddAsync(product, cancelationToken);
+        await _dbContext.Products.AddAsync(product, cancellationToken);
 
-        await _dbContext.SaveChangesAsync(cancelationToken);
-    }
-
-    public async Task<(IReadOnlyCollection<Product> Items, int TotalCount)> GetPagedAsync(int page, int pageSize, string? search, Guid? categoryId, CancellationToken cancellationToken = default)
-    {
-        IQueryable<Product> query = _dbContext.Products
-            .AsNoTracking();
-
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            query = query.Where(p => p.Name.Contains(search));
-        }
-
-        if (categoryId.HasValue)
-        {
-            query = query.Where(p => p.CategoryId == categoryId.Value);
-        }
-
-        var totalCount = await query.CountAsync(cancellationToken);
-
-        var items = await query
-            .OrderBy(p => p.Name)
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .ToListAsync(cancellationToken);
-
-        return (items, totalCount);
+        await _dbContext.SaveChangesAsync(cancellationToken);
     }
 }

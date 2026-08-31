@@ -1,4 +1,4 @@
-﻿
+﻿using MercadoMultiverso.Catalog.Application.Categories;
 using MercadoMultiverso.Catalog.Application.Products;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -11,6 +11,7 @@ public static class DependencyInjection
         services.AddScoped<GetProductByIdHandler>();
         services.AddScoped<CreateProductHandler>();
         services.AddScoped<GetProductsHandler>();
+        services.AddScoped<GetCategoriesHandler>();
 
         return services;
     }
