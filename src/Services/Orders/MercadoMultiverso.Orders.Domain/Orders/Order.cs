@@ -1,4 +1,5 @@
 ﻿namespace MercadoMultiverso.Orders.Domain.Orders;
+
 public sealed class Order
 {
     private readonly List<OrderItem> _items = [];
@@ -6,6 +7,9 @@ public sealed class Order
     public Guid Id { get; private set; }
     public string CustomerId { get; private set; }
     public OrderStatus Status { get; private set; }
+
+    public string? Currency { get; private set; }
+
     public DateTime CreatedAtUtc { get; private set; }
 
     public IReadOnlyCollection<OrderItem> Items =>
@@ -49,11 +53,27 @@ public sealed class Order
                 "Product is already in the order.");
         }
 
+        var normalizedCurrency =
+            currency.Trim().ToUpperInvariant();
+
+        if (Currency is null)
+        {
+            Currency = normalizedCurrency;
+        }
+        else if (!string.Equals(
+                     Currency,
+                     normalizedCurrency,
+                     StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException(
+                "All order items must use the same currency.");
+        }
+
         var item = new OrderItem(
             productId,
             productName,
             unitPrice,
-            currency,
+            normalizedCurrency,
             quantity);
 
         _items.Add(item);
@@ -72,6 +92,4 @@ public sealed class Order
 
         Status = OrderStatus.Cancelled;
     }
-}{
-
 }
