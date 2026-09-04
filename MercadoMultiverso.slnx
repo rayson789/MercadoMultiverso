@@ -19,6 +19,12 @@
     <Project Path="src/Services/Orders/MercadoMultiverso.Orders.Domain/MercadoMultiverso.Orders.Domain.csproj" Id="812a6c08-0269-4295-837e-a3e1385f5a35" />
     <Project Path="src/Services/Orders/MercadoMultiverso.Orders.Infrastructure/MercadoMultiverso.Orders.Infrastructure.csproj" Id="111c8a4a-321e-41e9-8756-603d34fe26e8" />
   </Folder>
+  <Folder Name="/src/Services/Stock/">
+    <Project Path="src/Services/Stock/MercadoMultiverso.Stock.Application/MercadoMultiverso.Stock.Application.csproj" Id="42a581b2-9cf9-45ff-8bd5-1d0d326ecc4b" />
+    <Project Path="src/Services/Stock/MercadoMultiverso.Stock.Domain/MercadoMultiverso.Stock.Domain.csproj" Id="122d2902-fba3-4dec-b319-71a16f4f8425" />
+    <Project Path="src/Services/Stock/MercadoMultiverso.Stock.Infrastructure/MercadoMultiverso.Stock.Infrastructure.csproj" Id="7b9be5bf-df6c-4b0f-9e32-98491ebb71d6" />
+    <Project Path="src/Services/Stock/MercadoMultiverso.Stock.Worker/MercadoMultiverso.Stock.Worker.csproj" Id="9c95802c-ff7a-47fd-bb28-2f04dc6c9620" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MercadoMultiverso.Catalog.UnitTests/MercadoMultiverso.Catalog.UnitTests.csproj" Id="8ec674e9-62f5-460a-8cad-8f2ea2e10fe4" />
   </Folder>

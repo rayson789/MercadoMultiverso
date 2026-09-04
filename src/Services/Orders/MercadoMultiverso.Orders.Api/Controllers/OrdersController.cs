@@ -1,5 +1,5 @@
 ﻿using MercadoMultiverso.Orders.Api.Contracts.Orders;
-using MercadoMultiverso.Orders.Application.Orders;
+using MercadoMultiverso.Orders.Application.Orders.CreateOrder;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

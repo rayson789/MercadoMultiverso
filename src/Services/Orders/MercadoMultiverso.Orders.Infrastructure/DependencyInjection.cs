@@ -1,7 +1,10 @@
 ﻿using MercadoMultiverso.Orders.Application.Abstractions.Catalog;
+using MercadoMultiverso.Orders.Application.Abstractions.Messaging;
 using MercadoMultiverso.Orders.Application.Abstractions.Persistence;
 using MercadoMultiverso.Orders.Infrastructure.Catalog;
+using MercadoMultiverso.Orders.Infrastructure.Messaging.Kafka;
 using MercadoMultiverso.Orders.Infrastructure.Persistence;
+using MercadoMultiverso.Orders.Infrastructure.Persistence.Outbox;
 using MercadoMultiverso.Orders.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -35,6 +38,18 @@ public static class DependencyInjection
         services.AddScoped<
             IOrderRepository,
             OrderRepository>();
+
+        services.AddScoped<
+            IOutboxWriter,
+            OutboxWriter>();
+
+        services.AddSingleton<KafkaProducer>();
+
+        services.AddHostedService<OutboxProcessor>();
+
+        services.AddScoped<IUnitOfWork>(
+            serviceProvider =>
+                serviceProvider.GetRequiredService<OrdersDbContext>());
 
         services.AddHttpClient<
             ICatalogService,

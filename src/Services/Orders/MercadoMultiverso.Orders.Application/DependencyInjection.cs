@@ -1,4 +1,4 @@
-﻿using MercadoMultiverso.Orders.Application.Orders;
+﻿using MercadoMultiverso.Orders.Application.Orders.CreateOrder;
 using Microsoft.Extensions.DependencyInjection;
 namespace MercadoMultiverso.Orders.Application;
 

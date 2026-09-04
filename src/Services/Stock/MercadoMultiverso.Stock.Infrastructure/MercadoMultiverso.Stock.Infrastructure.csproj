@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MercadoMultiverso.Stock.Application\MercadoMultiverso.Stock.Application.csproj" />
+    <ProjectReference Include="..\MercadoMultiverso.Stock.Domain\MercadoMultiverso.Stock.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

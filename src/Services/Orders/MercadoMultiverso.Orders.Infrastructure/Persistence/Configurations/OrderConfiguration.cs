@@ -4,8 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace MercadoMultiverso.Orders.Infrastructure.Persistence.Configurations;
 
-public sealed class OrderConfiguration
-    : IEntityTypeConfiguration<Order>
+public sealed class OrderConfiguration : IEntityTypeConfiguration<Order>
 {
     public void Configure(
         EntityTypeBuilder<Order> builder)

@@ -1,4 +1,4 @@
-﻿namespace MercadoMultiverso.Orders.Application.Orders;
+﻿namespace MercadoMultiverso.Orders.Application.Orders.CreateOrder;
 
 public sealed record CreateOrderCommand(IReadOnlyList<CreateOrderItemCommand> Items);
 
