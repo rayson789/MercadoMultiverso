@@ -1,7 +1,12 @@
-using MercadoMultiverso.Stock.Worker;
+using MercadoMultiverso.Stock.Application;
+using MercadoMultiverso.Stock.Infrastructure;
 
 var builder = Host.CreateApplicationBuilder(args);
-builder.Services.AddHostedService<Worker>();
+
+builder.Services.AddApplication();
+
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var host = builder.Build();
+
 host.Run();
